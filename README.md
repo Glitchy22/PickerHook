@@ -23,6 +23,8 @@ app/
     │   └── "PickerHookMain.java"
     └── res/
     
+    /
+    
 ## Installation & Usage
 
 1. Build the module or download an APK from "Releases".
