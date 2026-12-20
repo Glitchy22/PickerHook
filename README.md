@@ -36,7 +36,7 @@ app/
 ## Troubleshooting
 
 - Intents are not caught: Check that the target package is selected in both the app and module scope; toggle the module off and on if needed.
-- Bootloops or crashes: Disable the module from recovery or your manager and capture a "logcat".
+- Bootloops or crashes: Disable the module from recovery or your manager and capture a logcat.
 - Conflicts: Disable other file-manager or intent-hook modules one by one to isolate the clash.
 
 ## Roadmap
