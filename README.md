@@ -29,9 +29,9 @@ app/
 
 1. Build the module or download an APK from [Releases](https://github.com/Glitchy22/PickerHook/releases/tag/PickerHook-26.12).
 2. Enable PickerHook in your LSPosed / Vector.
-3. Open PickerHook and select the target app(s) you want to redirect from.
-4. Add target system or app packages to the module scope as well, then reboot.
-5. Trigger a file picker and verify that your target file manager handles it.
+3. Add the apps where you want file-picker redirection to run (plus "DocumentsUI" or system packages if needed) to the PickerHook scope in LSPosed / Vector.
+4. Open PickerHook and choose the target file manager you want to redirect to.
+5. Reboot, then trigger a file picker and verify that your target file manager handles it; if it does not work, reboot once more and try again. If it still does not work, contact me with a logcat.
 
 ## Troubleshooting
 
