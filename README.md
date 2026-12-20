@@ -11,7 +11,7 @@ An LSPosed module that redirects Android file-picker intents (especially "Docume
 
 ## Project Structure
 
-app/
+'''app/
 ├── libs/"api-82.jar"
 ├── "module.toml"
 ├── "proguard-rules.pro"
