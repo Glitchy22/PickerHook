@@ -1,6 +1,6 @@
 # PickerHook
 
-An LSPosed module that redirects Android file-picker intents (especially "DocumentsUI" flows) to a user-selected file manager.
+An LSPosed module that redirects Android file-picker intents (especially DocumentsUI flows) to a user-selected file manager.
 
 ## Features
 
@@ -29,7 +29,7 @@ app/
 
 1. Build the module or download an APK from [Releases](https://github.com/Glitchy22/PickerHook/releases/tag/PickerHook-26.12).
 2. Enable PickerHook in your LSPosed / Vector.
-3. Add the apps where you want file-picker redirection to run (plus "DocumentsUI" or system packages if needed) to the PickerHook scope in LSPosed / Vector.
+3. Add the apps where you want file-picker redirection to run (plus DocumentsUI or system packages if needed) to the PickerHook scope in LSPosed / Vector.
 4. Open PickerHook and choose the target file manager you want to redirect to.
 5. Trigger a file picker in the selected app (e.g., Chrome, WhatsApp) and verify that your target file manager handles it; if it does not work right away, force-stop that app (do not force-stop the target file manager) and try again. If it still does not work, reboot once, and if it still fails, contact me with a logcat.
 
