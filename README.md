@@ -47,8 +47,8 @@ app/
 
 ## Notes
 
-- Low-level intent and hook experiments can behave differently across devices, ROMs, and Android versions; back up before testing.
-- Include "logcat" output when opening an issue for bugs or conflicts.
+- Low-level intent and hook experiments can behave differently across devices, ROMs, and Android versions.
+- Include logcat output when opening an issue for bugs or conflicts.
 
 ## License
 
