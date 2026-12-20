@@ -35,7 +35,7 @@ app/
 
 ## Troubleshooting
 
-- Intents are not caught: Check that the target package is selected in both the app and module scope; toggle the module off and on if needed.
+- Intents are not caught: Verify that source apps (e.g., Telegram, Signal, or system apps if needed) are checked in the module scope, the target file manager is selected inside PickerHook, and the target file manager itself is not added to the scope; toggle the module off and on if needed.
 - Bootloops or crashes: Disable the module from recovery or your manager and capture a logcat.
 - Conflicts: Disable other file-manager or intent-hook modules one by one to isolate the clash.
 
@@ -48,6 +48,7 @@ app/
 ## Notes
 
 - Low-level intent and hook experiments can behave differently across devices, ROMs, and Android versions.
+- Adding DocumentsUI or system packages to the scope is generally discouraged unless a specific flow explicitly requires it.
 - Include logcat output when opening an issue for bugs or conflicts.
 
 ## License
