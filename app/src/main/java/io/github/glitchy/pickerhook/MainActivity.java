@@ -1,4 +1,5 @@
-package io.github.glitchy.pickerhook;
+//noinspection package.mismatch
+package io.github.glitchy22.pickerhook;
 
 import android.app.Activity;
 import android.content.Intent;

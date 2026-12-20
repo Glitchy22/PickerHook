@@ -47,7 +47,7 @@ resources = ["src/test/resources"]
 compileOnly = ["api-82.jar"]
 
 [android]
-namespace = "io.github.glitchy.pickerhook"
+namespace = "io.github.glitchy22.pickerhook"
 compileSdk = 36
 minSdk = 30
 targetSdk = 36
@@ -60,3 +60,4 @@ buildConfigFields = []
 buildTypes = [{ name = "debug", debuggable = true, minifyEnabled = false, shrinkResources = false }, { name = "release", debuggable = false, minifyEnabled = false, shrinkResources = false, proguardFiles = ["proguard-android-optimize.txt", "proguard-rules.pro"] }]
 coreLibraryDesugaringEnabled = false
 nonTransitiveRClass = true
+applicationId = "io.github.glitchy22.pickerhook"
