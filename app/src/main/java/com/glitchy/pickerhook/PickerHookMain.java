@@ -12,7 +12,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
@@ -29,18 +29,18 @@ public class PickerHookMain implements IXposedHookLoadPackage {
     private static final String DOCUMENTS_UI = "com.android.documentsui";
     private static final String ROOT_CONFIG_PATH = "/data/local/tmp/pickerhook.conf";
 
-    private static final List<String> DEFAULT_TARGETS = Arrays.asList(
-            "ru.zdevs.zarchiver.pro",
-            "ru.zdevs.zarchiver"
-    );
+    // Default hedef yok: kullanıcı conf üzerinden açıkça seçer.
+    private static final List<String> DEFAULT_TARGETS = Collections.emptyList();
 
     private static final class Config {
         final List<String> targets;
         final boolean bypassMedia;
+        final boolean disabled;
 
-        Config(List<String> targets, boolean bypassMedia) {
+        Config(List<String> targets, boolean bypassMedia, boolean disabled) {
             this.targets = targets;
             this.bypassMedia = bypassMedia;
+            this.disabled = disabled;
         }
     }
 
@@ -50,7 +50,7 @@ public class PickerHookMain implements IXposedHookLoadPackage {
         String pkg = lpparam.packageName;
 
         Config cfg = loadConfig(lpparam.classLoader);
-        if (pkg.equals(SELF_PACKAGE) || pkg.equals(DOCUMENTS_UI) || cfg.targets.contains(pkg)) {
+        if (pkg.equals(SELF_PACKAGE) || pkg.equals(DOCUMENTS_UI) || cfg.disabled || cfg.targets.contains(pkg)) {
             return;
         }
 
@@ -61,6 +61,8 @@ public class PickerHookMain implements IXposedHookLoadPackage {
                 if (!(param.args[0] instanceof Intent)) return;
 
                 Config liveCfg = loadConfig(lpparam.classLoader);
+                if (liveCfg.disabled || liveCfg.targets.isEmpty()) return;
+
                 Context ctx = (param.thisObject instanceof Context) ? (Context) param.thisObject : null;
                 Intent original = (Intent) param.args[0];
                 Intent redirected = rewriteIntent(ctx, original, pkg, liveCfg);
@@ -84,23 +86,44 @@ public class PickerHookMain implements IXposedHookLoadPackage {
 
         List<String> targets = new ArrayList<>(DEFAULT_TARGETS);
         boolean bypassMedia = true;
+        boolean disabled = false;
 
         if (content != null) {
             for (String line : content.split("\\r?\\n")) {
-                if (line.startsWith("bypass=")) {
-                    bypassMedia = "1".equals(line.substring("bypass=".length()).trim());
-                } else if (line.startsWith("targets=")) {
-                    String raw = line.substring("targets=".length()).trim();
-                    List<String> parsed = new ArrayList<>();
-                    for (String part : raw.split(",")) {
-                        String p = part.trim();
-                        if (!p.isEmpty() && !parsed.contains(p)) parsed.add(p);
+                String trimmed = line.trim();
+                if (trimmed.startsWith("bypass=")) {
+                    bypassMedia = "1".equals(trimmed.substring("bypass=".length()).trim());
+                } else if (trimmed.startsWith("enabled=")) {
+                    String val = trimmed.substring("enabled=".length()).trim().toLowerCase(Locale.ROOT);
+                    if ("0".equals(val) || "false".equals(val) || "off".equals(val)) {
+                        disabled = true;
                     }
-                    if (!parsed.isEmpty()) targets = parsed;
+                } else if (trimmed.startsWith("targets=")) {
+                    String raw = trimmed.substring("targets=".length()).trim();
+                    String lower = raw.toLowerCase(Locale.ROOT);
+                    if (raw.isEmpty() || "none".equals(lower) || "off".equals(lower)
+                            || "disabled".equals(lower) || "null".equals(lower)) {
+                        targets = new ArrayList<>();
+                        disabled = true;
+                    } else {
+                        List<String> parsed = new ArrayList<>();
+                        for (String part : raw.split(",")) {
+                            String p = part.trim();
+                            if (!p.isEmpty() && !"none".equalsIgnoreCase(p) && !parsed.contains(p)) {
+                                parsed.add(p);
+                            }
+                        }
+                        targets = parsed;
+                        disabled = parsed.isEmpty();
+                    }
                 }
             }
         }
-        return new Config(targets, bypassMedia);
+
+        if (targets.isEmpty()) {
+            disabled = true;
+        }
+        return new Config(targets, bypassMedia, disabled);
     }
 
     private String readFileQuietly(File file) {
@@ -129,7 +152,7 @@ public class PickerHookMain implements IXposedHookLoadPackage {
     }
 
     private Intent rewriteIntent(Context ctx, Intent intent, String callerPkg, Config cfg) {
-        if (intent == null) return null;
+        if (intent == null || cfg.disabled || cfg.targets.isEmpty()) return null;
 
         String action = intent.getAction();
         if (Intent.ACTION_CHOOSER.equals(action)) {
@@ -160,7 +183,7 @@ public class PickerHookMain implements IXposedHookLoadPackage {
     }
 
     private Intent rewriteSinglePicker(Context ctx, Intent intent, String callerPkg, Config cfg) {
-        if (intent == null) return null;
+        if (intent == null || cfg.disabled || cfg.targets.isEmpty()) return null;
 
         String action = intent.getAction();
         boolean isPickerAction = Intent.ACTION_GET_CONTENT.equals(action)
@@ -215,14 +238,15 @@ public class PickerHookMain implements IXposedHookLoadPackage {
     }
 
     private String resolveTargetPackage(Context ctx, Intent intent, String action, List<String> targets) {
-        if (ctx == null) return targets.isEmpty() ? null : targets.get(0);
+        if (ctx == null || targets == null || targets.isEmpty()) return null;
 
         PackageManager pm;
         try {
             pm = ctx.getPackageManager();
         } catch (Throwable t) {
-            return targets.isEmpty() ? null : targets.get(0);
+            return null;
         }
+        if (pm == null) return null;
 
         for (String target : targets) {
             try {
