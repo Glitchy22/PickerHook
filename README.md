@@ -28,15 +28,15 @@ app/
 
 ## Installation & Usage
 
-1. Build the module or download an APK from Releases (https://github.com/Xposed-Modules-Repo/io.github.glitchy22.pickerhook/releases).
-2. Enable "PickerHook" in your LSPosed / Vector.
-3. Add only the source apps where you want file-picker redirection to run (e.g., Chrome, WhatsApp) to the "PickerHook" scope in LSPosed / Vector; keep the target file manager out of scope.
-4. Open "PickerHook" and choose the target file manager you want to redirect to.
-5. Trigger a file picker in the selected app (e.g., Chrome, WhatsApp) and verify that your target file manager handles it; if it does not work right away, force-stop that app (not the target file manager) and try again. If it still does not work, reboot once, and if it still fails, contact me with logcat or at "254030268+Glitchy22@users.noreply.github.com".
+1. Build the module or download an APK from [Releases](https://github.com/Glitchy22/PickerHook/releases).
+2. Enable PickerHook in your LSPosed / Vector.
+3. Add only the source apps where you want file-picker redirection to run (e.g., Chrome, WhatsApp) to the PickerHook scope in LSPosed / Vector; keep the target file manager out of scope.
+4. Open PickerHook and choose the target file manager you want to redirect to.
+5. Trigger a file picker in the selected app (e.g., Chrome, WhatsApp) and verify that your target file manager handles it; if it does not work right away, force-stop that app (not the target file manager) and try again. If it still does not work, reboot once, and if it still fails, contact me with logcat.
 
 ## Troubleshooting
 
-- Intents are not caught: Verify that source apps (e.g., Telegram, Signal, or system apps if needed) are checked in the module scope, the target file manager is selected inside "PickerHook", and the target file manager itself is not added to the scope; toggle the module off and on if needed.
+- Intents are not caught: Verify that source apps (e.g., Telegram, Signal, or system apps if needed) are checked in the module scope, the target file manager is selected inside PickerHook, and the target file manager itself is not added to the scope; toggle the module off and on if needed.
 - Bootloops or crashes: Disable the module from recovery or your manager and capture logcat.
 - Conflicts: Disable other file-manager or intent-hook modules one by one to isolate the clash.
 
@@ -45,7 +45,7 @@ app/
 - Cleaner filtering for target packages.
 - Fallback behavior when the selected file manager is unavailable.
 - Broader testing across ROMs and Android versions.
-- Release notes and downloads in Releases (https://github.com/Glitchy22/PickerHook/releases/tag/1-1.0).
+- Release notes and downloads in [Releases](https://github.com/Glitchy22/PickerHook/releases).
 
 ## Notes
 
