@@ -30,7 +30,7 @@ PickerHook/
 ## Installation & Usage
 
 1. Build the module or download an APK from `Releases`.
-2. Enable **PickerHook** in your LSPosed / APatch module manager.
+2. Enable **PickerHook** in your LSPosed / Vector.
 3. Add target system or app packages to the scope and reboot.
 4. Trigger a file picker and verify that your target file manager handles it.
 
