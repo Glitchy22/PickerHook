@@ -43,7 +43,7 @@ app/
 
 - [ ] Cleaner filtering for target packages
 - [ ] Fallback behavior when the selected file manager is unavailable
-- [ ] First stable APK and release notes under "Releases"
+- [ ] First stable APK and release notes under "[Releases](https://github.com/Glitchy22/PickerHook/releases/tag/PickerHook-26.12)"
 
 ## Notes
 
