@@ -1,4 +1,4 @@
-package com.glitchy.pickerhook;
+package io.github.glitchy.pickerhook;
 
 import android.app.Activity;
 import android.content.Intent;

@@ -1,4 +1,4 @@
-package com.glitchy.pickerhook;
+package io.github.glitchy.pickerhook;
 
 import android.app.Activity;
 import android.content.Context;
@@ -25,11 +25,10 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
 public class PickerHookMain implements IXposedHookLoadPackage {
 
     private static final String TAG = "PickerHook";
-    private static final String SELF_PACKAGE = "com.glitchy.pickerhook";
+    private static final String SELF_PACKAGE = "io.github.glitchy.pickerhook";
     private static final String DOCUMENTS_UI = "com.android.documentsui";
     private static final String ROOT_CONFIG_PATH = "/data/local/tmp/pickerhook.conf";
 
-    // Default hedef yok: kullanıcı conf üzerinden açıkça seçer.
     private static final List<String> DEFAULT_TARGETS = Collections.emptyList();
 
     private static final class Config {

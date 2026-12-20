@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "name": "api-82.jar",
+      "kind": "JAR",
+      "classes": [
+        "app/libs/api-82.jar"
+      ],
+      "sources": []
+    }
+  ]
+}
