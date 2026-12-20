@@ -10,8 +10,9 @@ An LSPosed module that redirects Android file-picker intents (especially "Docume
 - Root / ROM friendly: Built to sit alongside custom ROMs and root modules without bloat.
 
 ## Project Structure
+```text
 
-'''app/
+app/
 ├── libs/"api-82.jar"
 ├── "module.toml"
 ├── "proguard-rules.pro"
@@ -22,7 +23,8 @@ An LSPosed module that redirects Android file-picker intents (especially "Docume
     │   ├── "MainActivity.java"
     │   └── "PickerHookMain.java"
     └── res/
-
+  
+  ```
 ## Installation & Usage
 
 1. Build the module or download an APK from "Releases".
