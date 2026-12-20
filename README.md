@@ -41,8 +41,8 @@ app/
 
 ## Roadmap
 
-- [ ] Cleaner filtering for target packages
-- [ ] Fallback behavior when the selected file manager is unavailable
+- [ ] Cleaner filtering for target packages.
+- [ ] Fallback behavior when the selected file manager is unavailable.
 - [ ] Release notes and downloads in [Releases](https://github.com/Glitchy22/PickerHook/releases/tag/PickerHook-26.12)
 
 ## Notes
