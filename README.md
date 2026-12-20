@@ -27,7 +27,7 @@ app/
   ```
 ## Installation & Usage
 
-1. Build the module or download an APK from "Releases".
+1. Build the module or download an APK from [Releases](https://github.com/Glitchy22/PickerHook/releases/tag/PickerHook-26.12).
 2. Enable PickerHook in your LSPosed / Vector.
 3. Open PickerHook and select the target app(s) you want to redirect from.
 4. Add target system or app packages to the module scope as well, then reboot.
