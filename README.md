@@ -31,7 +31,7 @@ app/
 2. Enable PickerHook in your LSPosed / Vector.
 3. Add the apps where you want file-picker redirection to run (plus "DocumentsUI" or system packages if needed) to the PickerHook scope in LSPosed / Vector.
 4. Open PickerHook and choose the target file manager you want to redirect to.
-5. Reboot, then trigger a file picker and verify that your target file manager handles it; if it does not work, reboot once more and try again. If it still does not work, contact me with a logcat.
+5. Trigger a file picker in the selected app (e.g., Chrome, WhatsApp) and verify that your target file manager handles it; if it does not work right away, force-stop that app (do not force-stop the target file manager) and try again. If it still does not work, reboot once, and if it still fails, contact me with a logcat.
 
 ## Troubleshooting
 
