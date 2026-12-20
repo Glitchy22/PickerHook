@@ -1,5 +1,0 @@
-#v2
-2
-/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/pickerhook/app/src/main/AndroidManifest.xml	2058	20	text
-/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/pickerhook/app/src/main/java/com/glitchy/pickerhook/MainActivity.java	24169	623	text
-/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/pickerhook/app/src/main/java/com/glitchy/pickerhook/PickerHookMain.java	11019	250	text
