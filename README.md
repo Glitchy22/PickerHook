@@ -12,16 +12,16 @@ An LSPosed module that redirects Android file-picker intents (especially "Docume
 ## Project Structure
 
 app/
-   ├── libs/api-82.jar
-   ├── module.toml
-   ├── proguard-rules.pro
-   └── src/main/
-       ├── AndroidManifest.xml
-       ├── assets/xposed_init
-       ├── java/com/glitchy/pickerhook/
-       │   ├── MainActivity.java
-       │   └── PickerHookMain.java
-       └── res/
+├── libs/"api-82.jar"
+├── "module.toml"
+├── "proguard-rules.pro"
+└── src/main/
+    ├── "AndroidManifest.xml"
+    ├── assets/"xposed_init"
+    ├── java/com/glitchy/pickerhook/
+    │   ├── "MainActivity.java"
+    │   └── "PickerHookMain.java"
+    └── res/
 
 ## Installation & Usage
 
