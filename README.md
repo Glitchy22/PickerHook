@@ -19,7 +19,7 @@ app/
 └── src/main/
     ├── "AndroidManifest.xml"
     ├── assets/"xposed_init"
-    ├── java/com/glitchy/pickerhook/
+    ├── java/io/github/glitchy22/pickerhook/
     │   ├── "MainActivity.java"
     │   └── "PickerHookMain.java"
     └── res/
